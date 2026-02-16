@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BacaKu - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="dashboard-page">
+    <!-- Animated Background -->
+    <div class="animated-bg dashboard-bg">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <circle cx="20" cy="20" r="18" fill="url(#headerGradient)" />
+                        <path d="M12 10H22L28 16V30H12V10Z" fill="white" opacity="0.9" />
+                        <defs>
+                            <linearGradient id="headerGradient" x1="0" y1="0" x2="40" y2="40">
+                                <stop offset="0%" stop-color="#667eea" />
+                                <stop offset="100%" stop-color="#764ba2" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div>
+                        <h1>BacaKu</h1>
+                        <span id="welcomeText">Selamat datang!</span>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <button class="btn-icon" id="themeToggle" title="Toggle Mode">
+                        <svg class="icon-sun" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5" />
+                            <line x1="12" y1="1" x2="12" y2="3" />
+                            <line x1="12" y1="21" x2="12" y2="23" />
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                            <line x1="1" y1="12" x2="3" y2="12" />
+                            <line x1="21" y1="12" x2="23" y2="12" />
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                        </svg>
+                        <svg class="icon-moon" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                        </svg>
+                    </button>
+
+                    <button class="btn-primary" id="addBookBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                        Tambah Buku
+                    </button>
+
+                    <button class="btn-icon" id="logoutBtn" title="Logout">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                            <polyline points="16 17 21 12 16 7" />
+                            <line x1="21" y1="12" x2="9" y2="12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Statistics Cards -->
+            <section class="stats-section">
+                <div class="stat-card" data-stat="total">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalBooks">0</h3>
+                        <p>Total Buku</p>
+                    </div>
+                    <div class="stat-wave"></div>
+                </div>
+
+                <div class="stat-card" data-stat="reading">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="readingBooks">0</h3>
+                        <p>Sedang Dibaca</p>
+                    </div>
+                    <div class="stat-wave"></div>
+                </div>
+
+                <div class="stat-card" data-stat="finished">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="finishedBooks">0</h3>
+                        <p>Selesai Dibaca</p>
+                    </div>
+                    <div class="stat-wave"></div>
+                </div>
+
+                <div class="stat-card" data-stat="favorite">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="favoriteBooks">0</h3>
+                        <p>Favorit</p>
+                    </div>
+                    <div class="stat-wave"></div>
+                </div>
+            </section>
+
+            <!-- Books Grid -->
+            <section id="booksContainer" class="books-grid">
+                <!-- Books will be rendered here -->
+            </section>
+        </div>
+    </main>
+
+    <!-- Add/Edit Book Modal -->
+    <div id="bookModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Tambah Buku Baru</h2>
+                <button class="close-btn" id="closeModal">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+
+            <form id="bookForm" class="book-form">
+                <div class="form-group">
+                    <label for="bookTitle">Judul Buku *</label>
+                    <input type="text" id="bookTitle" required placeholder="Masukkan judul buku">
+                </div>
+
+                <div class="form-group">
+                    <label for="bookAuthor">Penulis *</label>
+                    <input type="text" id="bookAuthor" required placeholder="Nama penulis">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bookStatus">Status Baca *</label>
+                        <select id="bookStatus" required>
+                            <option value="">Pilih Status</option>
+                            <option value="reading">Sedang Dibaca</option>
+                            <option value="finished">Selesai Dibaca</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="bookLink">Link Bacaan (URL)</label>
+                    <input type="url" id="bookLink" placeholder="https://contoh.com/baca-buku">
+                    <small style="color: var(--text-tertiary); font-size: 11px;">Jika diisi, klik pada buku akan
+                        langsung membuka link ini.</small>
+                </div>
+
+                <div class="form-group">
+                    <label>Cover Buku</label>
+                    <div class="cover-upload-wrapper">
+                        <input type="file" id="bookCoverInput" accept="image/*" style="display: none;">
+                        <div class="cover-dropzone" id="coverDropzone">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                                <circle cx="8.5" cy="8.5" r="1.5" />
+                                <polyline points="21 15 16 10 5 21" />
+                            </svg>
+                            <p>Klik atau geser gambar ke sini</p>
+                        </div>
+                        <div id="coverPreviewContainer" style="display: none; margin-top: 10px; position: relative;">
+                            <img id="coverPreview" src="" alt="Preview"
+                                style="width: 100%; max-height: 200px; object-fit: cover; border-radius: 12px;">
+                            <button type="button" id="removeCover" class="btn-icon"
+                                style="position: absolute; top: 10px; right: 10px; background: rgba(245, 87, 108, 0.9); color: white; width: 32px; height: 32px;">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <line x1="18" y1="6" x2="6" y2="18" />
+                                    <line x1="6" y1="6" x2="18" y2="18" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="bookDescription">Deskripsi</label>
+                    <textarea id="bookDescription" rows="4" placeholder="Deskripsi singkat tentang buku..."></textarea>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="bookFavorite">
+                        <span class="checkbox-custom"></span>
+                        <span>Tandai sebagai favorit</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg>
+                    </label>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancelBtn">Batal</button>
+                    <button type="submit" class="btn-primary">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                        Simpan Buku
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="interactive-bg.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+
+</html>
